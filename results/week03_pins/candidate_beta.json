@@ -1,0 +1,22 @@
+[
+  {
+    "role": "main_model_A",
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 4,
+    "head_dim": 128,
+    "dtype": "bf16",
+    "dtype_bytes": 2,
+    "beta_bytes_per_token": 57344
+  },
+  {
+    "role": "second_model_B",
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 2,
+    "head_dim": 128,
+    "dtype": "bf16",
+    "dtype_bytes": 2,
+    "beta_bytes_per_token": 36864
+  }
+]

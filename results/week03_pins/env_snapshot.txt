@@ -1,0 +1,14 @@
+=== Date ===
+Fri Dec 18 10:37:34 UTC 2026
+=== Host ===
+ant59
+=== GPU ===
+name, memory.total [MiB], driver_version
+NVIDIA RTX A5000, 24564 MiB, 620.70.10
+=== Modules ===
+ohpc, gnu16/16.2.0, openmpi5/5.0.11, ucx/1.22.0, hwloc/2.15.0, prun/3, autotools, cuda, apptainer-hpc/1.5.5, cmake/4.4.4
+=== Compilers & Tools ===
+gcc (GCC) 16.2.0
+cmake version 4.4.4
+apptainer version 1.5.5-1.el10_3
+Python 3.12.16
