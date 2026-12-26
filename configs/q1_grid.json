@@ -6,10 +6,21 @@
     "node": "ant59",
     "gpu": "NVIDIA RTX A5000",
     "vram_mib": 24564,
-    "storage_note": "nvme0n1 unmounted under Warewulf 4; awaiting admin scratch mount confirmation"
+    "storage_note": "nvme0n1 unmounted under Warewulf 4; awaiting admin scratch mount confirmation (support paused until Jan 7)"
   },
-  "token_lengths_n": [1024, 2048, 4096, 8192, 16384, 32768],
-  "chunk_sizes_tokens": [16, 64, 256],
+  "token_lengths_n": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "chunk_sizes_tokens": [
+    16,
+    64,
+    256
+  ],
   "models": [
     {
       "role": "main_model_A",
@@ -43,11 +54,35 @@
     }
   ],
   "object_count_matrix_k": {
-    "1024": { "chunk_16": 64, "chunk_64": 16, "chunk_256": 4 },
-    "2048": { "chunk_16": 128, "chunk_64": 32, "chunk_256": 8 },
-    "4096": { "chunk_16": 256, "chunk_64": 64, "chunk_256": 16 },
-    "8192": { "chunk_16": 512, "chunk_64": 128, "chunk_256": 32 },
-    "16384": { "chunk_16": 1024, "chunk_64": 256, "chunk_256": 64 },
-    "32768": { "chunk_16": 2048, "chunk_64": 512, "chunk_256": 128 }
+    "1024": {
+      "chunk_16": 64,
+      "chunk_64": 16,
+      "chunk_256": 4
+    },
+    "2048": {
+      "chunk_16": 128,
+      "chunk_64": 32,
+      "chunk_256": 8
+    },
+    "4096": {
+      "chunk_16": 256,
+      "chunk_64": 64,
+      "chunk_256": 16
+    },
+    "8192": {
+      "chunk_16": 512,
+      "chunk_64": 128,
+      "chunk_256": 32
+    },
+    "16384": {
+      "chunk_16": 1024,
+      "chunk_64": 256,
+      "chunk_256": 64
+    },
+    "32768": {
+      "chunk_16": 2048,
+      "chunk_64": 512,
+      "chunk_256": 128
+    }
   }
 }

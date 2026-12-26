@@ -1,11 +1,8 @@
 # Week 4: Token-Length Grid and Independent Object-Count Matrix (Q1)
 
 ## 1. Objective
-Decouple total restored KV bytes ($n \cdot \beta$) from object-count overhead ($k(n)$) when fitting the exact-restore cost model:
-
+Decouple total restored KV bytes ($n \cdot \beta$) from object-count overhead ($k(n)$) when fitting:
 $$T(n) = n \cdot \frac{\beta}{B_{\text{eff}}} + k(n) \cdot \tau_{\text{obj}} + \tau_0$$
-
-By varying chunk/object granularity (`16`, `64`, `256` tokens per object) at each fixed token length $n$, the regression matrix avoids collinearity between $B_{\text{eff}}$ and $\tau_{\text{obj}}$.
 
 ## 2. Token-Length Grid ($n$) and VRAM Headroom (RTX A5000, 24,564 MiB)
 
@@ -18,10 +15,10 @@ By varying chunk/object granularity (`16`, `64`, `256` tokens per object) at eac
 | 16,384 | 896.0 | 576.0 | 1,024 | 256 | 64 |
 | 32,768 | 1,792.0 | 1,152.0 | 2,048 | 512 | 128 |
 
-- **Qwen2.5-7B-Instruct (BF16):** ~14.2 GiB weights + ~1.75 GiB KV at 32K tokens ≈ ~16.0 GiB total, leaving headroom on the 24,564 MiB RTX A5000 for activations and framework overhead.
-- **Qwen2.5-3B-Instruct (BF16):** ~6.1 GiB weights + ~1.13 GiB KV at 32K tokens ≈ ~7.2 GiB total.
+- **Qwen2.5-7B-Instruct (BF16):** ~14.2 GiB weights + ~1.75 GiB KV at 32K ≈ ~16.0 GiB total.
+- **Qwen2.5-3B-Instruct (BF16):** ~6.1 GiB weights + ~1.13 GiB KV at 32K ≈ ~7.2 GiB total.
 
 ## 3. Infrastructure & Alignment Notes
 - Machine-readable spec: `configs/q1_grid.json`.
-- Local NVMe (`nvme0n1`, 1.9T Samsung PM9A1) remains unmounted under diskless Warewulf 4 provisioning on `ant59`; confirm per-job scratch availability with HexHPC admins before running final Q1 cold-read fits.
+- `nvme0n1` remains unmounted under diskless Warewulf 4 on `ant59`; HexHPC support is paused until Jan. 7.
 - Review chunk granularities and context lengths with Raghav and Madhav prior to Week 5 harness execution.
